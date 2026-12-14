@@ -4,23 +4,50 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronDown,
+  Sparkles,
+} from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { fadeUp, staggerContainer } from "@/lib/animations";
-import { launchedProducts } from "@/lib/data/products";
+import { launchedProducts, productFaqs } from "@/lib/data/products";
 
 export default function ProductsPage() {
   const productsRef = useInView({ triggerOnce: true, threshold: 0.05 });
 
   return (
     <main>
-      <section className="relative min-h-[55vh] flex items-center justify-center overflow-hidden pt-24 pb-12">
+      <section className="relative min-h-[55vh] flex flex-col justify-center overflow-hidden pt-20 pb-12">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[42rem] h-[42rem] bg-brand-gold/10 rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-0 w-80 h-80 bg-brand-navy/40 rounded-full blur-3xl" />
         </div>
+
+        <nav
+          aria-label="Breadcrumb"
+          className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8"
+        >
+          <ol className="flex items-center gap-2 text-[11px] font-mono tracking-wider uppercase text-brand-muted">
+            <li>
+              <Link
+                href="/"
+                className="hover:text-brand-gold transition-colors"
+              >
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true" className="text-white/30">
+              /
+            </li>
+            <li aria-current="page" className="text-brand-gold">
+              Products
+            </li>
+          </ol>
+        </nav>
 
         <motion.div
           variants={staggerContainer}
@@ -204,6 +231,33 @@ export default function ProductsPage() {
                   </div>
                 </div>
               </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+        <div className="max-w-4xl mx-auto">
+          <SectionHeader
+            label="FAQ"
+            title="Questions About Our Products"
+            subtitle="Quick answers about CareerScope, Novixa AI, Market Junction, and how to get started with each platform."
+          />
+          <div className="space-y-3">
+            {productFaqs.map((faq, index) => (
+              <details
+                key={faq.question}
+                open={index === 0}
+                className="glass-card group px-5 py-4"
+              >
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-white font-medium [&::-webkit-details-marker]:hidden">
+                  <span>{faq.question}</span>
+                  <ChevronDown className="w-4 h-4 text-brand-gold shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="text-brand-muted text-sm leading-relaxed mt-3 pr-6">
+                  {faq.answer}
+                </p>
+              </details>
             ))}
           </div>
         </div>

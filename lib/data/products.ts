@@ -97,3 +97,41 @@ export const launchedProducts: LaunchedProduct[] = [
     ],
   },
 ];
+
+export interface ProductFaq {
+  question: string;
+  answer: string;
+}
+
+export const productFaqs: ProductFaq[] = [
+  {
+    question: "What products has AfriMind Tech&AI Consulting Agency launched?",
+    answer:
+      "AfriMind has launched three live products: CareerScope, an online career guidance and counseling platform for high school students in Grades 10–12; Novixa AI, an intelligent workspace for business operations and automation; and Market Junction, an e-commerce marketplace with an AI-powered shopping assistant.",
+  },
+  {
+    question: "Where can I try AfriMind's launched products?",
+    answer:
+      "Each product is live and linked from this page. Use the Visit Live Product button on any product card to open its website in a new tab: careerscope.site for CareerScope, novixaai.site for Novixa AI, and marketjunctionlib.store for Market Junction.",
+  },
+  {
+    question: "Who is CareerScope for?",
+    answer:
+      "CareerScope is built for high school students in Grades 10–12 who want to discover their interests, identify suitable career paths, and make informed decisions before graduating. Students get one-on-one counseling with professional counselors, personalized career recommendations, and flexible self-paced online access.",
+  },
+  {
+    question: "What can Novixa AI do for my business?",
+    answer:
+      "Novixa AI brings AI employees, financial management, approvals, workflows, and customer operations into one intelligent workspace. It helps businesses automate administrative tasks, manage resources, delegate work while keeping management oversight, and get context-aware assistance from organizational records.",
+  },
+  {
+    question: "How does Market Junction help buyers and sellers?",
+    answer:
+      "Market Junction lets businesses, retailers, and individual sellers create accounts, open online stores, upload products, and reach more customers. Buyers can use the AI-powered shopping assistant to search for products, add items to a cart, complete checkout, and track orders until delivery. The platform supports real-time payments through MTN Mobile Money, Orange Money, and Visa Card.",
+  },
+  {
+    question: "Where is AfriMind Tech&AI Consulting Agency located?",
+    answer:
+      "AfriMind Tech&AI Consulting Agency is headquartered in Monrovia, Liberia, and works with businesses, governments, NGOs, and organizations across Africa and worldwide.",
+  },
+];

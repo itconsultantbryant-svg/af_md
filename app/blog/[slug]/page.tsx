@@ -1,28 +1,36 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articles } from "@/lib/data/blog";
+import { ArticleJsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { SiteImage } from "@/components/ui/SiteImage";
 import { Button } from "@/components/ui/Button";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Metadata {
   const article = articles.find((a) => a.slug === params.slug);
   if (!article) return {};
-  return {
+  const published = new Date(article.date);
+  return pageMetadata({
     title: article.title,
     description: article.excerpt,
-    openGraph: {
-      title: article.title,
-      description: article.excerpt,
-      type: "article",
-      publishedTime: article.date,
-      authors: [article.author],
-    },
-  };
+    path: `/blog/${article.slug}`,
+    type: "article",
+    keywords: [article.category, "AI Africa", "AfriMind insights"],
+    publishedTime: Number.isNaN(published.getTime())
+      ? undefined
+      : published.toISOString(),
+    authors: [article.author],
+  });
 }
 
 export default function BlogArticlePage({
@@ -38,8 +46,10 @@ export default function BlogArticlePage({
     .slice(0, 2);
 
   return (
-    <main className="pt-24 pb-24 px-4 sm:px-6 lg:px-8">
-      <article className="max-w-3xl mx-auto">
+    <>
+      <ArticleJsonLd article={article} />
+      <main className="pt-24 pb-24 px-4 sm:px-6 lg:px-8">
+        <article className="max-w-3xl mx-auto">
         <Badge className="mb-4">{article.category}</Badge>
         <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
           {article.title}
@@ -100,7 +110,8 @@ export default function BlogArticlePage({
             ← Back to Blog
           </Button>
         </div>
-      </article>
-    </main>
+        </article>
+      </main>
+    </>
   );
 }

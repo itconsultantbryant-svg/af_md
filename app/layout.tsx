@@ -1,8 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Syne, DM_Sans, Space_Mono } from "next/font/google";
 import { ClientLayout } from "@/components/layout/ClientLayout";
-import { OrganizationJsonLd } from "@/components/seo/JsonLd";
-import { COMPANY_NAME, COMPANY_SHORT, COMPANY_TAGLINE } from "@/lib/brand";
+import {
+  OrganizationJsonLd,
+  WebSiteJsonLd,
+} from "@/components/seo/JsonLd";
+import { COMPANY_NAME, COMPANY_SHORT } from "@/lib/brand";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  GOOGLE_SITE_VERIFICATION,
+  OG_IMAGE,
+  SITE_KEYWORDS,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
 
 const syne = Syne({
@@ -26,37 +37,31 @@ const spaceMono = Space_Mono({
   weight: ["400", "700"],
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://afrimindai.com";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${COMPANY_NAME} — ${COMPANY_TAGLINE}`,
+    default: DEFAULT_TITLE,
     template: `%s | ${COMPANY_SHORT}`,
   },
-  description:
-    `${COMPANY_NAME} is Africa's premier AI consulting agency, headquartered in Monrovia, Liberia. We build custom AI solutions, chatbots, data systems, and AI training programs for businesses, NGOs, and governments across Africa and globally.`,
-  keywords: [
-    "AI agency Africa",
-    "AI consulting Liberia",
-    "artificial intelligence Monrovia",
-    "chatbot development West Africa",
-    "AI solutions NGO Africa",
-    "machine learning consulting Africa",
-    "AfriMind Tech AI Consulting",
-    "AI agency Monrovia",
-    "government AI Africa",
-    "healthcare AI Liberia",
-  ],
+  description: DEFAULT_DESCRIPTION,
+  applicationName: COMPANY_NAME,
+  authors: [{ name: COMPANY_NAME, url: SITE_URL }],
+  creator: COMPANY_NAME,
+  publisher: COMPANY_NAME,
+  category: "technology",
+  keywords: SITE_KEYWORDS,
+  alternates: {
+    canonical: "/",
+  },
+  verification: GOOGLE_SITE_VERIFICATION
+    ? { google: GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
-    title: `${COMPANY_NAME} — ${COMPANY_TAGLINE}`,
-    description:
-      "Africa's premier Tech & AI consulting agency. Custom AI solutions for businesses, governments, and organizations.",
-    url: SITE_URL,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: "/",
     siteName: COMPANY_NAME,
-    images: [
-      { url: "/afrimind_logo.png", width: 429, height: 350, alt: COMPANY_NAME },
-    ],
+    images: [OG_IMAGE],
     locale: "en_US",
     type: "website",
   },
@@ -64,16 +69,46 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@AfriMindAI",
     creator: "@AfriMindAI",
-    title: `${COMPANY_NAME} — ${COMPANY_TAGLINE}`,
+    title: DEFAULT_TITLE,
     description:
       "Africa's premier AI agency. Custom AI solutions for businesses, governments, and organizations.",
-    images: ["/og-image.svg"],
+    images: [OG_IMAGE],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
-    icon: "/afrimind_logo.png",
-    apple: "/afrimind_logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
+  manifest: "/manifest.webmanifest",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#080E1A",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -85,6 +120,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <OrganizationJsonLd />
+        <WebSiteJsonLd />
       </head>
       <body
         className={`${syne.variable} ${dmSans.variable} ${spaceMono.variable} font-body antialiased bg-brand-dark text-white`}
