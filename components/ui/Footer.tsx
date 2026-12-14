@@ -24,6 +24,7 @@ import { serviceDetails } from "@/lib/data/services";
 
 const companyLinks = [
   { href: "/about", label: "About Us" },
+  { href: "/products", label: "Products" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },

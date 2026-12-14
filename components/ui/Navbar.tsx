@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/products", label: "Products" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/training", label: "Training" },
   { href: "/about", label: "About" },
@@ -73,7 +74,7 @@ export function Navbar() {
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Logo href="/" size="md" priority className="group-hover:opacity-90 transition-opacity" />
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -90,7 +91,7 @@ export function Navbar() {
             ))}
           </div>
 
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-4">
             {!loading && user ? (
               <div className="relative" ref={menuRef}>
                 <button
@@ -152,7 +153,7 @@ export function Navbar() {
           </div>
 
           <button
-            className="md:hidden text-white cursor-hover p-2"
+            className="lg:hidden text-white cursor-hover p-2"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
@@ -167,7 +168,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-brand-dark/98 backdrop-blur-lg md:hidden flex flex-col items-center justify-center"
+            className="fixed inset-0 z-40 bg-brand-dark/98 backdrop-blur-lg lg:hidden flex flex-col items-center justify-center overflow-y-auto py-20"
           >
             <div className="absolute top-6 left-6">
               <Logo href="/" size="sm" />

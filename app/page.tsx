@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { TrustedByStrip } from "@/components/home/TrustedByStrip";
 import { AboutStrip } from "@/components/home/AboutStrip";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
+import { LaunchedProductsSlider } from "@/components/home/LaunchedProductsSlider";
 import { CaseStudyFeature } from "@/components/home/CaseStudyFeature";
 import { WhyAfrimind } from "@/components/home/WhyAfrimind";
 import { GlobeSection } from "@/components/home/GlobeSection";
@@ -16,6 +17,7 @@ export default function HomePage() {
       <TrustedByStrip />
       <AboutStrip />
       <ServicesGrid />
+      <LaunchedProductsSlider />
       <CaseStudyFeature />
       <WhyAfrimind />
       <GlobeSection />
